@@ -28,23 +28,64 @@ on SCO. This is the obvious gap-filler next to grep/findutils/gawk.
 ## Install
 
 > **Fresh SCO box?** Install [curl with TLS](https://github.com/scoexpert/curl-7.88.1-for-SCO-OpenServer-5)
-> first.
+> and [GNU tar](https://github.com/scoexpert/Tar-1.34-for-SCO-OpenServer-5) first.
+> OpenServer's own `tar` cannot read a gzipped archive in one step.
+
+### As a native package
+
+`sed-4.8-vols.tar.gz` on the
+[releases page](https://github.com/scoexpert/Sed-4.8-for-SCO-OpenServer-5/releases)
+is a **VOLs distribution**, the format OpenServer's own `custom`(ADM) and
+Software Manager install.
+
+Unpack it and copy the `VOL.000.*` files to the box, into any directory, then:
 
 ```sh
-# On the SCO box:
-/usr/local/bin/curl -LO https://github.com/scoexpert/Sed-4.8-for-SCO-OpenServer-5/releases/download/v1.0.0/sed-4.8-sco.tar.gz
-gtar xzf sed-4.8-sco.tar.gz
-mv install /usr/local/sed-4.8
-export PATH=/usr/local/sed-4.8/bin:$PATH
+/etc/custom -i -z /tmp/sed-vols -p Scoexpert:GSED
 gsed --version
 ```
 
-To use `sed` as the default name (alongside SCO's `/bin/sed`), alias in
-`~/.profile`:
+It installs to `/opt/K/Scoexpert/GSED/4.8/` and exports `gsed` to
+`/usr/local/bin`, which is on the stock `PATH`, with its manual page. The info
+manual is installed under the component root but not exported, and is read
+with `info -f /opt/K/Scoexpert/GSED/4.8/share/info/sed.info`.
+
+Because it is registered software, you also get:
+
+```sh
+/etc/custom -p Scoexpert:GSED -l          # every file it owns
+/etc/custom -p Scoexpert:GSED -v strict   # verify mode, owner, size, checksum
+/etc/custom -p Scoexpert:GSED -r          # remove it, symlink included
+```
+
+`custom` lives at `/etc/custom` and is not on the default `PATH` in a
+non-login shell, so use the full path in scripts.
+
+### By hand
+
+```sh
+# On the SCO box:
+/usr/local/bin/curl -LO https://github.com/scoexpert/Sed-4.8-for-SCO-OpenServer-5/releases/download/v1.1.0/sed-4.8-sco.tar.gz
+gtar xzf sed-4.8-sco.tar.gz
+mv install /usr/local/sed-4.8
+PATH=/usr/local/sed-4.8/bin:$PATH
+export PATH
+gsed --version
+```
+
+`PATH` is set in two statements because OpenServer's `/bin/sh` is the original
+Bourne shell, whose `export` takes names only: `export PATH=...` fails there
+with `is not an identifier`. Both statements work in every shell.
+
+To reach it as `sed` (alongside SCO's `/bin/sed`), alias it in `~/.profile`:
 
 ```sh
 alias sed=gsed
 ```
+
+That needs `ksh` or `bash`. The Bourne shell has no `alias` at all, and it is
+root's login shell on a stock box, so there either change the shell or call
+`gsed` by name.
 
 ## Building from source
 
