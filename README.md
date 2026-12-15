@@ -27,12 +27,12 @@ on SCO. This is the obvious gap-filler next to grep/findutils/gawk.
 
 ## Install
 
-> **Fresh SCO box?** Install [curl with TLS](https://github.com/tachytelic/curl-7.88.1-for-SCO-OpenServer-5)
+> **Fresh SCO box?** Install [curl with TLS](https://github.com/scoexpert/curl-7.88.1-for-SCO-OpenServer-5)
 > first.
 
 ```sh
 # On the SCO box:
-/usr/local/bin/curl -LO https://github.com/tachytelic/Sed-4.8-for-SCO-OpenServer-5/releases/download/v1.0.0/sed-4.8-sco.tar.gz
+/usr/local/bin/curl -LO https://github.com/scoexpert/Sed-4.8-for-SCO-OpenServer-5/releases/download/v1.0.0/sed-4.8-sco.tar.gz
 gtar xzf sed-4.8-sco.tar.gz
 mv install /usr/local/sed-4.8
 export PATH=/usr/local/sed-4.8/bin:$PATH
@@ -95,12 +95,12 @@ applied. The patches and build script are released under MIT.
 
 ## See also
 
-- [curl-7.88.1 for SCO](https://github.com/tachytelic/curl-7.88.1-for-SCO-OpenServer-5)
+- [curl-7.88.1 for SCO](https://github.com/scoexpert/curl-7.88.1-for-SCO-OpenServer-5)
   — the natural first install on a fresh SCO box.
-- [GNU coreutils 8.32 for SCO](https://github.com/tachytelic/Coreutils-8.32-for-SCO-OpenServer-5),
-  [GNU grep 3.7 for SCO](https://github.com/tachytelic/Grep-3.7-for-SCO-OpenServer-5),
-  [GNU findutils 4.8 for SCO](https://github.com/tachytelic/Findutils-4.8.0-for-SCO-OpenServer-5),
-  [GNU gawk 5.1.1 for SCO](https://github.com/tachytelic/Gawk-5.1.1-for-SCO-OpenServer-5)
+- [GNU coreutils 8.32 for SCO](https://github.com/scoexpert/Coreutils-8.32-for-SCO-OpenServer-5),
+  [GNU grep 3.7 for SCO](https://github.com/scoexpert/Grep-3.7-for-SCO-OpenServer-5),
+  [GNU findutils 4.8 for SCO](https://github.com/scoexpert/Findutils-4.8.0-for-SCO-OpenServer-5),
+  [GNU gawk 5.1.1 for SCO](https://github.com/scoexpert/Gawk-5.1.1-for-SCO-OpenServer-5)
   — the rest of the GNU text-processing toolkit.
 - [More SCO OpenServer 5 binaries](https://scoexpert.com/guides/sco-openserver-5-binaries/)
   — the hub.
